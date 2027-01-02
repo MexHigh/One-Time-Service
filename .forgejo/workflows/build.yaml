@@ -11,14 +11,14 @@ jobs:
   check-version:
     runs-on: alpine-node-lts
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: apk add yq
       - run: ./check_version_and_changelog.sh ${{ forgejo.ref_name }}
 
   docker-buildx-multiarch:
     runs-on: docker
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/docker-setup-buildx-action@v3
       - uses: actions/docker-login-action@v3
         with:
